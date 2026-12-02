@@ -16,7 +16,7 @@
     --muted:     #cfe9f2;
   }
   *{ margin:0; padding:0; box-sizing:border-box; }
-  html,body{ height:100%; }
+  html,body{ height:100%; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   body{
     background:var(--ink);
     color:var(--white);
@@ -88,7 +88,19 @@
     display:flex; flex-direction:column;
     align-items:center; justify-content:center;
     text-align:center;
-    padding:34px 18px 30px;
+    padding:clamp(16px, 3.2vh, 34px) 18px clamp(14px, 2.6vh, 30px);
+  }
+  /* ---- Auto-fit stage: JS scales it to fit any screen / zoom ---- */
+  .stage{
+    display:flex; flex-direction:column;
+    align-items:center; text-align:center;
+    width:100%; max-width:980px;
+    transform-origin:50% 50%;
+  }
+  body.js-fit{ overflow:hidden; }
+  body.js-fit main{
+    height:100vh; height:100svh; min-height:0;
+    overflow:hidden;
   }
 
   /* ---------- Reveal on load ---------- */
@@ -104,7 +116,7 @@
   /* ---------- Logo (inline SVG) ---------- */
   .logo{
     display:block;
-    width:clamp(88px, 12vw, 122px); height:auto;
+    width:clamp(64px, 10.5vmin, 122px); height:auto;
     animation:floaty 6s ease-in-out infinite, logoGlow 3.2s ease-in-out infinite;
     filter:drop-shadow(0 0 14px rgba(62,230,255,.45));
   }
@@ -117,14 +129,16 @@
     50%    { filter:drop-shadow(0 0 26px rgba(62,230,255,.75)); }
   }
   .brand{
-    margin-top:10px;
+    margin-top:clamp(6px, 1.2vh, 10px);
     font-size:clamp(1.5rem, 3vw, 2.1rem);
+    font-size:clamp(1.25rem, min(3vw, 4.6vh), 2.1rem);
     font-weight:600; letter-spacing:.04em;
     text-shadow:0 0 24px rgba(62,230,255,.25);
   }
   .tagline{
-    margin-top:7px;
+    margin-top:clamp(4px, 1vh, 7px);
     font-size:clamp(.82rem, 1.9vw, 1.02rem);
+    font-size:clamp(.72rem, min(1.9vw, 2.6vh), 1.02rem);
     font-weight:400;
     letter-spacing:.09em;
     color:#a9d9e8;
@@ -133,7 +147,7 @@
 
   /* ---------- Status chip ---------- */
   .chip{
-    margin-top:16px;
+    margin-top:clamp(8px, 1.8vh, 16px);
     display:inline-flex; align-items:center; gap:9px;
     padding:7px 16px;
     border:1px solid rgba(62,230,255,.35);
@@ -157,8 +171,9 @@
 
   /* ---------- Headline ---------- */
   h1{
-    margin-top:22px;
+    margin-top:clamp(10px, 2.4vh, 22px);
     font-size:clamp(1.9rem, 6vw, 4.1rem);
+    font-size:clamp(1.55rem, min(5.6vw, 8vh), 4.1rem);
     font-weight:800;
     line-height:1.1;
     letter-spacing:.015em;
@@ -177,8 +192,9 @@
   }
 
   .sub{
-    margin-top:16px;
+    margin-top:clamp(8px, 1.7vh, 16px);
     font-size:clamp(1.02rem, 2.4vw, 1.5rem);
+    font-size:clamp(.95rem, min(2.4vw, 3.6vh), 1.5rem);
     font-weight:400;
     color:var(--muted);
     line-height:1.55;
@@ -186,17 +202,19 @@
   }
 
   /* ---------- Countdown ---------- */
-  .timer-block{ margin-top:34px; width:min(620px, 92vw); }
+  .timer-block{ margin-top:clamp(14px, 3.8vh, 34px); width:min(620px, 92vw); }
   .eta-label{
     font-size:clamp(.85rem, 1.8vw, 1.02rem);
+    font-size:clamp(.8rem, min(1.8vw, 2.4vh), 1.02rem);
     letter-spacing:.06em;
     color:var(--muted);
   }
   .countdown{
-    margin-top:8px;
+    margin-top:clamp(4px, 1vh, 8px);
     font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
     font-weight:700;
     font-size:clamp(2.5rem, 7vw, 3.8rem);
+    font-size:clamp(1.9rem, min(7vw, 9.5vh), 3.8rem);
     letter-spacing:.06em;
     color:var(--white);
     text-shadow:0 0 22px rgba(62,230,255,.4);
@@ -213,7 +231,7 @@
 
   /* ---------- Progress bar ---------- */
   .bar-row{
-    margin-top:16px;
+    margin-top:clamp(10px, 1.9vh, 16px);
     display:flex; align-items:center; gap:14px;
   }
   .bar-wrap{
@@ -262,7 +280,7 @@
 
   /* ---------- Rotating status line ---------- */
   .status-line{
-    margin-top:14px;
+    margin-top:clamp(8px, 1.6vh, 14px);
     min-height:1.5em;
     font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
     font-size:clamp(.82rem, 1.8vw, .98rem);
@@ -279,20 +297,22 @@
   @keyframes blinkCursor{ 50%{ opacity:0; } }
 
   /* ---------- Footer / contact ---------- */
-  .contact{ margin-top:5vh; width:min(560px, 92vw); }
+  .contact{ margin-top:clamp(14px, 4.5vh, 48px); width:min(560px, 92vw); }
   .divider{
     width:100%; height:1px;
     background:linear-gradient(90deg, transparent, rgba(62,230,255,.65), transparent);
     box-shadow:0 0 12px rgba(62,230,255,.4);
-    margin-bottom:20px;
+    margin-bottom:clamp(10px, 2vh, 20px);
   }
   .contact h2{
     font-size:clamp(1.15rem, 2.4vw, 1.5rem);
+    font-size:clamp(1rem, min(2.4vw, 3.4vh), 1.5rem);
     font-weight:700; letter-spacing:.03em;
   }
   .contact p{
-    margin-top:8px;
+    margin-top:clamp(4px, 1vh, 8px);
     font-size:clamp(.95rem, 2vw, 1.12rem);
+    font-size:clamp(.88rem, min(2vw, 2.8vh), 1.12rem);
     color:var(--muted);
   }
   .contact a.phone{
@@ -325,6 +345,7 @@
     text-align:center; padding:24px;
     background:rgba(3,10,18,.88);
     backdrop-filter:blur(6px);
+    overflow:auto;
     opacity:0; visibility:hidden;
     transition:opacity .6s ease, visibility .6s;
   }
@@ -364,7 +385,22 @@
   @media (max-width:640px){
     .code-float span:nth-child(n+4){ display:none; }
     .bar-row{ gap:10px; }
-    .contact{ margin-top:4vh; }
+  }
+  /* Short screens (landscape phone / heavy zoom): compress spacing */
+  @media (max-height:560px){
+    .code-float{ display:none; }
+    .chip{ padding:5px 12px; font-size:.62rem; letter-spacing:.16em; }
+    .bar-wrap{ height:16px; }
+  }
+  @media (max-height:430px){
+    .sub br{ display:none; }
+  }
+
+  @media (max-height:520px){
+    #done .check{ width:64px; height:64px; }
+    #done h2{ margin-top:12px; }
+    #done p{ margin-top:6px; }
+    #done button{ margin-top:14px; padding:10px 26px; font-size:.9rem; }
   }
 
   /* ---------- Reduced motion ---------- */
@@ -392,6 +428,7 @@
   <div class="scanline" aria-hidden="true"></div>
 
   <main>
+    <div class="stage" id="stage">
     {{LOGO_SVG}}
     <div class="brand reveal d2" id="brand">CelineSoft</div>
     <div class="tagline reveal d3" id="tagline">Empowering Businesses with Smart Code</div>
@@ -440,6 +477,7 @@
         </a>
       </p>
     </footer>
+    </div>
   </main>
 
   <!-- ===== Shown when countdown finishes ===== -->
@@ -738,6 +776,36 @@ if (alreadyReloaded && deadline <= Date.now()){
   }
   requestAnimationFrame(frame);
   window.addEventListener('resize', function(){ if (!animate) frame(performance.now()); });
+})();
+
+/* ============================================================
+   AUTO-FIT — har screen size / browser zoom par content fit
+   ============================================================ */
+(function(){
+  var stage = document.getElementById('stage');
+  if (!stage || !document.body) return;
+  document.body.classList.add('js-fit');
+  var raf = null;
+  function fit(){
+    if (raf) return;
+    raf = requestAnimationFrame(function(){
+      raf = null;
+      try{
+        var vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth  || 320;
+        var vh = (document.documentElement && document.documentElement.clientHeight) || window.innerHeight || 480;
+        var w  = stage.offsetWidth  || 1;
+        var h  = stage.offsetHeight || 1;
+        var s  = Math.min(1, (vw - 12) / w, (vh - 12) / h);
+        stage.style.transform = s < 0.999 ? 'scale(' + s.toFixed(4) + ')' : '';
+      }catch(e){}
+    });
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fit, function(){});
+  fit();
+  window.__mmFit = fit; /* test hook */
 })();
 </script>
 </body>
